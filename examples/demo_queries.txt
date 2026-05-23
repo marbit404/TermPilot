@@ -1,0 +1,10 @@
+show me the 10 biggest files in this repo
+find python files modified in the last week
+kill the process listening on port 8080
+extract all email addresses from logs.txt
+list every container that is currently running
+how many lines are in src/cli.py
+tail the syslog and follow new entries
+compress the src directory into a tarball
+show me the most recent 20 git commits as a graph
+download https://example.com/release.tar.gz

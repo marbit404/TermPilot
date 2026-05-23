@@ -1,0 +1,71 @@
+# TermPilot default configuration
+# All values can be overridden via TERMPILOT_* env vars or --config flag.
+
+intent:
+  # Minimum aggregate score for a category to be picked.
+  min_score: 1.0
+  # If top-2 are within this delta, treat as ambiguous and prefer the broader.
+  ambiguity_window: 0.25
+  # Default fallback intent when nothing scores above threshold.
+  fallback: generic_shell
+
+dialect:
+  # Default shell dialect used by composer when env-sniffer is uncertain.
+  default: bash
+  # Supported dialects.
+  supported:
+    - bash
+    - zsh
+    - fish
+
+history:
+  # Where to look for shell history (~ expanded at runtime).
+  path: ~/.bash_history
+  # Number of recent commands to load.
+  load_last: 2000
+  # Similarity threshold for replay matches (0..1).
+  similarity_min: 0.35
+
+safety:
+  # Severity weights — used to combine multiple matched patterns.
+  weights:
+    low: 1
+    medium: 3
+    high: 6
+    critical: 10
+  # Cutoffs (sum of weights) for the final risk_level.
+  cutoffs:
+    medium: 3
+    high: 6
+    critical: 10
+
+explain:
+  # Maximum flags shown per command in explain mode.
+  max_flags: 12
+
+env:
+  # Tools probed via PATH lookup.
+  probe_tools:
+    - git
+    - rg
+    - fd
+    - jq
+    - curl
+    - wget
+    - awk
+    - sed
+    - grep
+    - find
+    - tar
+    - zip
+    - unzip
+    - docker
+    - kubectl
+    - python3
+    - node
+    - npm
+    - pip
+    - apt
+    - dnf
+    - pacman
+    - brew
